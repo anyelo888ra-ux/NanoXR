@@ -61,6 +61,28 @@ The workflow needs the repository's normal GitHub Actions write permission. If G
 - `engine.isWebXRSupported('immersive-vr')`
 - `engine.enterVR()` / `engine.exitVR()` / `engine.dispose()`
 
+## NanoXR OS helper module
+
+The optional `nanoxr-os.js` module adds small browser-side helpers for app registries, desktop spatial navigation, WebXR controller-pose sampling, safe external navigation and virtual-key input.
+
+```js
+import { NanoXRApps, NanoXRSpatial, NanoXRInput, NanoXRNavigator } from
+  'https://cdn.jsdelivr.net/gh/anyelo888ra-ux/NanoXR@main/nanoxr-os.js';
+
+const apps = new NanoXRApps();
+apps.register({ id: 'hello', name: 'Hello', launch: () => console.log('Hello NanoXR') });
+await apps.open('hello');
+
+const movement = new NanoXRSpatial({ element: document.querySelector('.room') }).start();
+movement.update(); // call from your animation loop
+const controllers = new NanoXRInput();
+// controllers.update(frame, referenceSpace, session) inside a WebXR frame callback
+const browser = new NanoXRNavigator();
+browser.open('https://www.google.com');
+```
+
+This helper module does not bypass iframe, CORS, authentication, network or website security restrictions. Websites that refuse embedding must open in a regular browser tab. Controller pose data is available only when the active WebXR session and device expose it.
+
 ## Limitations
 Browsers do not expose exact GPU VRAM and cannot guarantee a specific FPS. Device detection is an estimate. Adaptive scaling reacts to measured frame times; it cannot guarantee 30 or 60 FPS on every device. Real WebXR requires a compatible browser/headset and a secure context (HTTPS or localhost). This is a starter engine, not a complete game engine.
 
