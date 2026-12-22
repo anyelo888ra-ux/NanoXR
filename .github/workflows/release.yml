@@ -42,7 +42,7 @@ jobs:
           const next=process.env.BUMP==='major'?[p[0]+1,0,0]:process.env.BUMP==='minor'?[p[0],p[1]+1,0]:[p[0],p[1],p[2]+1];
           const version=next.join('.');pkg.version=version;fs.writeFileSync('package.json',JSON.stringify(pkg,null,2)+'\n');
           const file='nanoxr.js',source=fs.readFileSync(file,'utf8');
-          const updated=source.replace(/static version\s*=\s*['"]\d+\\.\d+\\.\d+['"];/,`static version='${version}';`);
+          const updated=source.replace(/static version\s*=\s*['"]\d+\.\d+\.\d+['"];/,`static version='${version}';`);
           if(updated===source)throw new Error('Could not update engine version');fs.writeFileSync(file,updated);
           fs.appendFileSync(process.env.GITHUB_OUTPUT,`version=${version}\ntag=v${version}\n`);
           NODE
