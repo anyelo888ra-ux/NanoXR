@@ -1,0 +1,105 @@
+name: NanoXR Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version increment
+        required: true
+        type: choice
+        default: patch
+        options:
+          - patch
+          - minor
+          - major
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nanoxr-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Version, tag and publish CDN release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate current engine
+        run: node --check nanoxr.js
+
+      - name: Bump version automatically
+        id: version
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+          const parts = pkg.version.split('.').map(Number);
+          if (parts.length !== 3 || parts.some(n => !Number.isInteger(n) || n < 0)) {
+            throw new Error('package.json must contain a valid x.y.z version');
+          }
+          const [major, minor, patch] = parts;
+          const next = process.env.BUMP === 'major' ? [major + 1, 0, 0]
+            : process.env.BUMP === 'minor' ? [major, minor + 1, 0]
+            : [major, minor, patch + 1];
+          const version = next.join('.');
+          pkg.version = version;
+          fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');
+          const source = fs.readFileSync('nanoxr.js', 'utf8');
+          const updated = source.replace(/static version =?\s*['"]\d+\.\d+\.\d+['"];/, `static version = '${version}';`);
+          if (updated === source) throw new Error('Could not find NanoXR static version in nanoxr.js');
+          fs.writeFileSync('nanoxr.js', updated);
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `version=${version}\ntag=v${version}\n`);
+          NODE
+
+      - name: Validate updated engine
+        run: node --check nanoxr.js
+
+      - name: Commit version and create tag
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json nanoxr.js
+          git commit -m "chore(release): v$VERSION"
+          git tag "$TAG"
+          git push origin HEAD:main
+          git push origin "$TAG"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: gh release create "$TAG" --title "NanoXR $TAG" --generate-notes
+
+      - name: Purge jsDelivr cache
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -e
+          curl --fail --silent --show-error "https://purge.jsdelivr.net/gh/anyelo888ra-ux/NanoXR@$TAG/nanoxr.js"
+          echo
+          curl --fail --silent --show-error "https://purge.jsdelivr.net/gh/anyelo888ra-ux/NanoXR@$TAG/package.json"
+          echo
+
+      - name: Print public CDN URL
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          echo "NanoXR release: https://github.com/anyelo888ra-ux/NanoXR/releases/tag/$TAG"
+          echo "CDN ESM: https://cdn.jsdelivr.net/gh/anyelo888ra-ux/NanoXR@$TAG/nanoxr.js"
