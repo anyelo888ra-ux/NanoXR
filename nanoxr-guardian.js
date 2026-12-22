@@ -20,9 +20,9 @@ export class NanoXRUpdateGuardian {
   async verify(envelope) {
     if (!this.publicKey) throw new Error('No pinned Ed25519 public key configured.');
     if (!envelope || typeof envelope.payload !== 'string' || typeof envelope.signature !== 'string') throw new Error('Malformed signed security policy.');
-    if (!crypto?.subtle) throw new Error('Web Crypto is unavailable; signed policy cannot be verified.');
-    const key = await crypto.subtle.importKey('raw', bytesFromBase64(this.publicKey), { name: 'Ed25519' }, false, ['verify']);
-    const ok = await crypto.subtle.verify({ name: 'Ed25519' }, key, bytesFromBase64(envelope.signature), new TextEncoder().encode(envelope.payload));
+    if (!globalThis.crypto?.subtle) throw new Error('Web Crypto is unavailable; signed policy cannot be verified.');
+    const key = await globalThis.crypto.subtle.importKey('raw', bytesFromBase64(this.publicKey), { name: 'Ed25519' }, false, ['verify']);
+    const ok = await globalThis.crypto.subtle.verify({ name: 'Ed25519' }, key, bytesFromBase64(envelope.signature), new TextEncoder().encode(envelope.payload));
     if (!ok) throw new Error('Security policy signature is invalid.');
     const policy = JSON.parse(envelope.payload);
     if (!policy.minSafeVersion || !Number.isFinite(Date.parse(policy.expiresAt))) throw new Error('Security policy is missing required fields.');
