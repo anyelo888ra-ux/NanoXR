@@ -3,7 +3,7 @@ import {NanoXR3DRenderer,NanoXRScene,NanoXRNode,NanoXRMesh,NanoXRGeometry,NanoXR
 const PRESETS={'ultra-low':.55,low:.7,medium:.85,high:1};
 function profile(){const ram=Number(navigator.deviceMemory)||null,cores=Number(navigator.hardwareConcurrency)||null,pixels=Math.round((screen.width||1)*(screen.height||1)*(devicePixelRatio||1)**2);let n=2;if(ram)n+=ram>=8?2:ram>=4?1:-1;if(cores)n+=cores>=8?2:cores>=4?1:-1;if(pixels>8e6)n--;return{memoryGB:ram,logicalCores:cores,screenPixels:pixels,estimatedTier:n>=5?'high':n>=3?'medium':'low',note:'Heuristic estimate; browsers do not expose exact VRAM or all hardware details.'};}
 export class NanoXR{
- static version='0.2.0';
+ static version='0.2.1';
  static getDeviceProfile(){return profile();}
  static getQualityPresets(){return Object.keys(PRESETS);}
  constructor({canvas,quality='low',autoOptimize=true,sceneRenderer=null,scene=null,camera=null,handStyle={visible:true,mode:'joints',color:[.25,.85,1],opacity:.85,scale:1}}={}){

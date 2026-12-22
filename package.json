@@ -1,9 +1,46 @@
 {
-  "name":"nanoxr","version":"0.2.0",
-  "description":"Lightweight WebGL2 3D scene engine with WebXR input bridge and extensible renderer architecture.",
-  "type":"module","main":"./nanoxr.js","module":"./nanoxr.js",
-  "exports":{".":"./nanoxr.js","./3d":"./nanoxr-3d.js","./bridge":"./nanoxr-bridge.js","./guardian":"./nanoxr-guardian.js","./lite":"./nanoxr-lite.js","./os":"./nanoxr-os.js"},
-  "files":["nanoxr.js","nanoxr-3d.js","nanoxr-bridge.js","nanoxr-guardian.js","nanoxr-lite.js","nanoxr-os.js","README.md","SECURITY.md","LICENSE","tests"],
-  "license":"MIT","repository":{"type":"git","url":"https://github.com/anyelo888ra-ux/NanoXR.git"},"homepage":"https://github.com/anyelo888ra-ux/NanoXR",
-  "keywords":["webgl2","webxr","3d","scene-graph","renderer","xr","graphics"],"scripts":{"test":"node tests/smoke.mjs"}
+  "name": "nanoxr",
+  "version": "0.2.1",
+  "description": "Lightweight WebGL2 3D scene engine with WebXR input bridge and extensible renderer architecture.",
+  "type": "module",
+  "main": "./nanoxr.js",
+  "module": "./nanoxr.js",
+  "exports": {
+    ".": "./nanoxr.js",
+    "./3d": "./nanoxr-3d.js",
+    "./bridge": "./nanoxr-bridge.js",
+    "./guardian": "./nanoxr-guardian.js",
+    "./lite": "./nanoxr-lite.js",
+    "./os": "./nanoxr-os.js"
+  },
+  "files": [
+    "nanoxr.js",
+    "nanoxr-3d.js",
+    "nanoxr-bridge.js",
+    "nanoxr-guardian.js",
+    "nanoxr-lite.js",
+    "nanoxr-os.js",
+    "README.md",
+    "SECURITY.md",
+    "LICENSE",
+    "tests"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/anyelo888ra-ux/NanoXR.git"
+  },
+  "homepage": "https://github.com/anyelo888ra-ux/NanoXR",
+  "keywords": [
+    "webgl2",
+    "webxr",
+    "3d",
+    "scene-graph",
+    "renderer",
+    "xr",
+    "graphics"
+  ],
+  "scripts": {
+    "test": "node tests/smoke.mjs"
+  }
 }
