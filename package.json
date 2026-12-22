@@ -1,17 +1,27 @@
 {
   "name": "nanoxr",
   "version": "0.1.2",
-  "description": "Lightweight WebGL2 and WebXR engine with adaptive render resolution.",
+  "description": "Modular WebGL2/WebXR engine starter with diagnostics and signed security policy support.",
   "type": "module",
   "main": "./nanoxr.js",
   "module": "./nanoxr.js",
   "exports": {
-    ".": "./nanoxr.js"
+    ".": "./nanoxr.js",
+    "./bridge": "./nanoxr-bridge.js",
+    "./guardian": "./nanoxr-guardian.js",
+    "./lite": "./nanoxr-lite.js",
+    "./os": "./nanoxr-os.js"
   },
   "files": [
     "nanoxr.js",
+    "nanoxr-bridge.js",
+    "nanoxr-guardian.js",
+    "nanoxr-lite.js",
+    "nanoxr-os.js",
     "README.md",
-    "LICENSE"
+    "SECURITY.md",
+    "LICENSE",
+    "tests"
   ],
   "license": "MIT",
   "repository": {
@@ -26,5 +36,8 @@
     "3d",
     "graphics",
     "adaptive-resolution"
-  ]
+  ],
+  "scripts": {
+    "test": "node tests/smoke.mjs"
+  }
 }
