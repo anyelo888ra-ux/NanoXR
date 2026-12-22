@@ -1,6 +1,6 @@
 {
   "name": "nanoxr",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Modular WebGL2/WebXR engine starter with diagnostics and signed security policy support.",
   "type": "module",
   "main": "./nanoxr.js",
