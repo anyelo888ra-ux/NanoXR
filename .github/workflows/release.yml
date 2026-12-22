@@ -36,8 +36,10 @@ jobs:
         with:
           node-version: 22
 
-      - name: Validate current engine
-        run: node --check nanoxr.js
+      - name: Validate JavaScript modules
+        run: |
+          for file in nanoxr.js nanoxr-bridge.js nanoxr-os.js nanoxr-guardian.js nanoxr-lite.js; do node --check "$file"; done
+          npm test
 
       - name: Bump version automatically
         id: version
@@ -66,7 +68,9 @@ jobs:
           NODE
 
       - name: Validate updated engine
-        run: node --check nanoxr.js
+        run: |
+          node --check nanoxr.js
+          npm test
 
       - name: Commit version and create tag
         env:
