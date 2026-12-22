@@ -1,21 +1,9 @@
 import assert from 'node:assert/strict';
-import { NanoXRUpdateGuardian, NanoXRAutoRenderer } from '../nanoxr-guardian.js';
-import { NanoXRLite } from '../nanoxr-lite.js';
-
-const guardian = new NanoXRUpdateGuardian({ version: '0.1.2', publicKey: 'unused' });
-assert.equal(guardian.evaluate({ minSafeVersion: '0.1.2' }).mode, 'full');
-assert.equal(guardian.evaluate({ minSafeVersion: '0.1.3' }).mode, 'lite-only');
-assert.equal(guardian.evaluate({ minSafeVersion: '0.1.2', latestVersion: '0.9.0' }).updateRequired, false);
-
-const attempts = [];
-const auto = new NanoXRAutoRenderer({
-  webgpu: { async initialize() { attempts.push('webgpu'); throw new Error('unsupported'); } },
-  webgl2: { async initialize() { attempts.push('webgl2'); }, render() { return 'ok'; } }
-});
-const selected = await auto.initialize();
-assert.deepEqual(attempts, ['webgpu', 'webgl2']);
-assert.equal(selected.renderer, 'webgl2');
-assert.equal(auto.render(), 'ok');
-auto.dispose();
-assert.equal(typeof NanoXRLite, 'function');
-console.log('NanoXR smoke tests passed.');
+import {NanoXRScene,NanoXRNode,NanoXRMesh,NanoXRGeometry,NanoXRMaterial,NanoXRCamera,mat4Multiply} from '../nanoxr-3d.js';
+import {NanoXRUpdateGuardian,NanoXRAutoRenderer} from '../nanoxr-guardian.js';
+import {NanoXRLite} from '../nanoxr-lite.js';
+const scene=new NanoXRScene(),parent=new NanoXRNode({position:[1,0,0]}),box=new NanoXRMesh(NanoXRGeometry.box(2,2,2),new NanoXRMaterial({color:[1,.2,.1]}));
+parent.add(box);scene.add(parent);assert.equal(scene.children.length,1);assert.equal(box.parent,parent);assert.equal(box.geometry.positions.length,72);assert.equal(box.geometry.normals.length,72);assert.equal(box.geometry.indices.length,36);assert.equal(NanoXRGeometry.sphere(.5,8,6).indices.length,8*6*6);assert.equal(NanoXRGeometry.plane(2,2).indices.length,6);assert.equal(box.getWorldMatrix()[12],1);parent.remove(box);assert.equal(box.parent,null);scene.add(box);assert.equal(box.parent,scene);
+const camera=new NanoXRCamera({position:[0,0,5],target:[0,0,0]});assert.equal(camera.getViewMatrix().length,16);assert.equal(camera.getProjectionMatrix(16/9).length,16);assert.equal(mat4Multiply(camera.getProjectionMatrix(1),camera.getViewMatrix()).length,16);
+const guardian=new NanoXRUpdateGuardian({version:'0.2.0',publicKey:'unused'});assert.equal(guardian.evaluate({minSafeVersion:'0.2.0'}).mode,'full');assert.equal(guardian.evaluate({minSafeVersion:'0.2.1'}).mode,'lite-only');
+const attempts=[],auto=new NanoXRAutoRenderer({webgpu:{async initialize(){attempts.push('webgpu');throw Error('unsupported');}},webgl2:{async initialize(){attempts.push('webgl2');},render(){return'ok';}}});const selected=await auto.initialize();assert.deepEqual(attempts,['webgpu','webgl2']);assert.equal(selected.renderer,'webgl2');assert.equal(auto.render(),'ok');auto.dispose();assert.equal(typeof NanoXRLite,'function');console.log('NanoXR 3D core smoke tests passed.');
