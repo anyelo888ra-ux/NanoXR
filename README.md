@@ -15,7 +15,7 @@ This is a first 3D foundation, not a full game engine: physics, glTF loading, te
 
 ## CDN
 ```js
-import {NanoXR,NanoXRScene,NanoXRMesh,NanoXRGeometry,NanoXRMaterial} from 'https://cdn.jsdelivr.net/gh/anyelo888ra-ux/NanoXR@v0.2.0/nanoxr.js';
+import {NanoXR,NanoXRScene,NanoXRNode,NanoXRMesh,NanoXRGeometry,NanoXRMaterial} from 'https://cdn.jsdelivr.net/gh/anyelo888ra-ux/NanoXR@v0.2.0/nanoxr.js';
 ```
 
 ## First scene

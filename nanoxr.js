@@ -34,4 +34,4 @@ export class NanoXR{
  async exitVR(){if(this.session)await this.session.end();}
  dispose(){this.stop();if(this.session)this.session.end();window.removeEventListener('resize',this.resizeHandler);this.renderer.dispose();}
 }
-export {NanoXR3DRenderer,NanoXRScene,NanoXRMesh,NanoXRGeometry,NanoXRMaterial,NanoXRCamera};
+export {NanoXR3DRenderer,NanoXRScene,NanoXRNode,NanoXRMesh,NanoXRGeometry,NanoXRMaterial,NanoXRCamera};
