@@ -1,0 +1,30 @@
+{
+  "name": "nanoxr",
+  "version": "0.1.0",
+  "description": "Lightweight WebGL2 and WebXR engine with adaptive render resolution.",
+  "type": "module",
+  "main": "./nanoxr.js",
+  "module": "./nanoxr.js",
+  "exports": {
+    ".": "./nanoxr.js"
+  },
+  "files": [
+    "nanoxr.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/anyelo888ra-ux/NanoXR.git"
+  },
+  "homepage": "https://github.com/anyelo888ra-ux/NanoXR",
+  "keywords": [
+    "webgl2",
+    "webxr",
+    "xr",
+    "3d",
+    "graphics",
+    "adaptive-resolution"
+  ]
+}
