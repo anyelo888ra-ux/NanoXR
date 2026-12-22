@@ -34,7 +34,7 @@ The workflow needs the repository's normal GitHub Actions write permission. If G
 
 ## Features
 - WebGL2 renderer with a built-in animated 3D test object.
-- WebXR immersive-VR session support when available.
+- WebXR immersive-VR session support when available.\n- Optional WebXR bridge translating viewer, controller, gamepad and hand-joint data into stable NanoXR records.\n- Custom scene-renderer hook: keep the default animated cube or replace it with your own map/world renderer.\n- Configurable hand-rendering preferences exposed to custom renderers.
 - Heuristic device profile using browser-exposed signals such as `navigator.deviceMemory` and `navigator.hardwareConcurrency`.
 - Ultra Low, Low, Medium and High presets.
 - Basic adaptive render-resolution scaling.
@@ -57,11 +57,11 @@ The workflow needs the repository's normal GitHub Actions write permission. If G
 - `NanoXR.getDeviceProfile()` / `NanoXR.getQualityPresets()`
 - `engine.start()` / `engine.stop()`
 - `engine.setQuality('ultra-low' | 'low' | 'medium' | 'high')`
-- `engine.setAutoOptimize(boolean)`
+- `engine.setAutoOptimize(boolean)` / `engine.setSceneRenderer(fn | null)` / `engine.setXRBridge(bridge)` / `engine.setHandStyle(options)`
 - `engine.isWebXRSupported('immersive-vr')`
 - `engine.enterVR()` / `engine.exitVR()` / `engine.dispose()`
 
-## NanoXR OS helper module
+## WebXR bridge and custom scenes\n\nThe bridge converts native WebXR input and hand tracking into NanoXR-friendly records. Attach it before entering VR:\n\n```js\nimport { NanoXR } from 'https://cdn.jsdelivr.net/gh/anyelo888ra-ux/NanoXR@main/nanoxr.js';\nimport { NanoXRWebXRBridge } from 'https://cdn.jsdelivr.net/gh/anyelo888ra-ux/NanoXR@main/nanoxr-bridge.js';\n\nconst engine = new NanoXR({ canvas: document.querySelector('#view') });\nengine.setXRBridge(new NanoXRWebXRBridge());\nengine.setHandStyle({ visible: true, mode: 'joints', color: [0.2, 0.8, 1], opacity: 0.9, scale: 1 });\nengine.setSceneRenderer(({ gl, vp, time, inputs, hands, view }) => {\n  // Render your map/world here with WebGL.\n  // inputs and hands are normalized by NanoXRWebXRBridge.\n});\n```\n\nWhen no custom renderer is provided, NanoXR keeps its built-in rotating cube as the default test scene. The renderer callback receives the current XR frame context in VR and can draw a full map instead. Hand style is configuration metadata for your renderer; NanoXR does not ship a hand mesh yet.\n\n## NanoXR OS helper module
 
 The optional `nanoxr-os.js` module adds small browser-side helpers for app registries, desktop spatial navigation, WebXR controller-pose sampling, safe external navigation and virtual-key input.
 
